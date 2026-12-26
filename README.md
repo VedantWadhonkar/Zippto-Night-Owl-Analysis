@@ -5,6 +5,8 @@
 **Analysis period:** 3 August to 22 November 2026  
 **Night delivery launch:** 28 September 2026, 00:00 IST
 
+[Live Streamlit dashboard](https://zippto-night-owl-vedant.streamlit.app/) | [Final project report](reports/Zippto_Night_Owl_Report.pdf) | [GitHub repository](https://github.com/VedantWadhonkar/Zippto-Night-Owl-Analysis)
+
 ## 1. Project overview
 
 Zippto introduced delivery between midnight and 4 AM in four cities and waived the delivery fee for a randomly selected half of its users. The goal of this project is to find out whether night delivery is profitable, whether free delivery increases demand, and whether that increase lasts over time.
@@ -39,7 +41,7 @@ Night delivery has repeat demand, but its present operating costs make the servi
 - [AI judgment](reports/ai_usage.md): how AI was used, how its results were checked, and an actual mistake that was corrected.
 - [Business questions SQL](sql/business_questions.sql): reproducible SQLite queries.
 - [Business answer table](outputs/business_answer_table.csv): answers and queries in one file.
-- **Live dashboard:** Pending public deployment. Add the actual Streamlit URL here after confirming it works without signing in.
+- [Live Streamlit dashboard](https://zippto-night-owl-vedant.streamlit.app/): deployed dashboard with operational filters, experiment readout and Ask the Data.
 
 ## 4. Project structure
 
@@ -61,7 +63,9 @@ Zippto_Night_Owl_Analysis/
 ├── sql/
 │   └── business_questions.sql
 ├── dashboard/
-│   └── app_with_chat.py
+│   ├── app.py                      # Original dashboard
+│   ├── app_with_chat.py            # Dashboard with chat
+│   └── app_cloud.py                # Community Cloud entry point
 ├── reports/
 │   ├── Zippto_Night_Owl_Report.pdf
 │   ├── cfo_memo.pdf
@@ -147,7 +151,18 @@ The current app requires the following files generated locally:
 - `data/cleaned/stores.csv`
 - `outputs/store_night_calendar.csv`
 
-Notebook 05 and 06 aggregate exports enable the experiment and bonus readouts. The full dashboard cannot run from a fresh code-only clone until the required data is generated or made available through an approved deployment process.
+Notebook 05 and 06 aggregate exports enable the experiment and bonus readouts. For a fresh clone or Cloud deployment, the cloud entry point prepares the necessary runtime files from the official assignment dataset.
+
+### Cloud deployment
+
+The [live dashboard](https://zippto-night-owl-vedant.streamlit.app/) uses Streamlit Community Cloud, Python 3.12, branch `main` and entry point `dashboard/app_cloud.py`. It downloads the assignment archive on first use if the inputs are absent, recreates the cleaning and cost calculations, validates the counts and margins, and uses the committed aggregate exports for the statistical and forecast readouts. To test the same path locally:
+
+```bash
+python dashboard/app_cloud.py --prepare-only --force
+streamlit run dashboard/app_cloud.py
+```
+
+The runtime uses replacement customer and order keys and hour-level placement timestamps, retaining only the attributes required by the dashboard. Runtime datasets remain under the ignored `data/cleaned/` directory. The published overview was observed with 173,726 delivered orders, INR 9.51 crore net GMV and a 16.89% night share.
 
 ## 8. Experiment and limitations
 
@@ -163,6 +178,6 @@ One AI-generated city mapping initially missed trailing whitespace in two city n
 
 ## 10. Public repository and data handling
 
-The public repository is intended to contain the code, report, SQL and reviewed aggregate outputs. The raw dataset and row-level cleaned data are excluded from Git by default. Verify the assignment's data-sharing requirements before distributing any dataset, customer-level records or notebook outputs that display individual records.
+The [public repository](https://github.com/VedantWadhonkar/Zippto-Night-Owl-Analysis) contains the code, report, SQL and reviewed aggregate outputs. The raw dataset and row-level cleaned data are excluded from Git by default. Verify the assignment's data-sharing requirements before distributing any dataset, customer-level records or notebook outputs that display individual records.
 
-Before publishing the dashboard, arrange approved access to the required data or an approved privacy-preserving deployment dataset. Do not commit credentials or secrets. The dashboard link must be tested from a signed-out browser before submission.
+The deployed app retrieves the assignment-provided data at runtime and does not publish the source order records in GitHub. Do not commit credentials or secrets. The app exposes aggregate results rather than source transactions.
