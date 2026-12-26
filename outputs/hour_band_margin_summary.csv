@@ -1,0 +1,3 @@
+hour_band,Total_Orders,Total_GMV,Total_Net_GMV,Total_Net_Revenue,Total_Rider_Cost,Total_Packaging_Cost,Allocated_Store_Cost,Total_Contribution,Unallocated_Store_Cost,Total_Store_Cost,Margin_Per_Order
+Day,144383,83063651.18,81559868.43,20067264.7592,5026270.0,1010681.0,0.0,14030313.7592,0.0,0.0,97.17427785265578
+Night,29343,13940154.26,13561155.98,3336581.5704,1701894.0,205401.0,2060800.0,-631513.4295999999,0.0,2060800.0,-21.521774515216574

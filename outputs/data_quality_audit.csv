@@ -1,0 +1,8 @@
+Issue,Rows_Before,Rows_Affected,Rows_After,Rows_Removed,Cleaning_Action
+Exact duplicate rows,340249,1133,339116,1133,Removed identical records across all columns
+Inconsistent city names,339116,102281,339116,0,Standardised 13 city spellings into 4 cities
+Mixed UTC and IST timestamps,339116,102044,339116,0,Converted UTC timestamps to IST
+Normalised duplicate records,339116,2569,336547,2569,Removed duplicate transactions after city and timestamp standardisation
+Test orders,336547,900,335647,900,Removed artificial test transactions
+Negative refund transactions,316981,10005,316981,0,Mapped refund records to original delivered orders and calculated net GMV
+Filter delivered orders,335647,18666,316981,18666,Excluded cancelled orders and mapped refund transactions from delivered order counts

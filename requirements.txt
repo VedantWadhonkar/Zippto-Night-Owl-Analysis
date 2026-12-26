@@ -1,0 +1,12 @@
+# Recommended Python version: 3.12
+# Analysis and dashboard packages tested in the project verification environment.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+streamlit==1.69.0
+plotly==7.3.0
+
+# Notebook and exploratory plotting support.
+ipykernel>=6.29,<8
+seaborn>=0.13,<0.14

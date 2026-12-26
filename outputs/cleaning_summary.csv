@@ -1,0 +1,9 @@
+Metric,Count
+Raw transaction rows,340249
+Exact duplicates removed,1133
+Normalised duplicates removed,2569
+Total duplicates removed,3702
+Test orders removed,900
+Cancelled orders excluded,8661
+Refund transactions mapped,10005
+Final delivered orders,316981

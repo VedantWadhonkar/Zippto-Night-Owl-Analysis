@@ -1,0 +1,15 @@
+Validation_Check,Issues_Found,Status
+Duplicate order IDs,0,PASS
+Remaining test orders,0,PASS
+Non-delivered orders,0,PASS
+Missing IST timestamps,0,PASS
+Invalid city names,0,PASS
+Missing delivery minutes,0,PASS
+Missing experiment groups,0,PASS
+Negative GMV,0,PASS
+Negative refund amounts,0,PASS
+Negative net GMV,0,PASS
+Invalid order hours,0,PASS
+Unmatched customers,0,PASS
+Unmatched stores,0,PASS
+Unmatched riders,0,PASS

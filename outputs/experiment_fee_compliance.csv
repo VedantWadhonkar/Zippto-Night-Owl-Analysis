@@ -1,0 +1,3 @@
+experiment_group,night_orders,zero_fee_orders,average_delivery_fee,total_delivery_fee,zero_fee_pct
+control,13589,0,25.0,339725.0,0.0
+free_delivery,15754,15754,0.0,0.0,100.0
